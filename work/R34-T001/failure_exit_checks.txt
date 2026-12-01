@@ -1,0 +1,23 @@
+=== Check 1: CLI --require-pass on mixed fixture ===
+$ python3 ./applied-labs/r34-t001/example.py --require-pass
+EXIT_CODE=1
+
+=== Check 2: Deliberate wrong-result assertion in unittest ===
+F
+======================================================================
+FAIL: test_expect_pass_when_asset_missing (__main__.DeliberateWrongAssertion.test_expect_pass_when_asset_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 8, in test_expect_pass_when_asset_missing
+    self.assertEqual(res.status, example.STATUS_PASS)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT_CODE=1

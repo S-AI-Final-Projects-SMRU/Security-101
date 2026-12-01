@@ -1,0 +1,41 @@
+{
+  "lab": "R34-T001",
+  "mode": "local_simulation_structural_rubric",
+  "expected_summary": {
+    "total": 3,
+    "passed": 1,
+    "flagged_for_review": 1,
+    "failed": 1
+  },
+  "expected_statuses_by_id": {
+    "m6-patching-complete": "PASS",
+    "m6-cspm-unrelated-control": "FLAG_FOR_REVIEW",
+    "m6-container-missing-asset": "FAIL"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "m6-patching-complete",
+      "lesson_section": "6.1 Patching & 6.2 Vulnerability management",
+      "asset": "Public-facing Linux web server hosting the student portal",
+      "threat": "Remote exploitation of a known unpatched TLS library vulnerability",
+      "control": "Apply vendor OS security patches within SLA and verify remediation using vulnerability scanning",
+      "residual_risk": "Exposure remains between vulnerability disclosure and scheduled maintenance reboot; requires human review of compensating controls."
+    },
+    {
+      "scenario_id": "m6-cspm-unrelated-control",
+      "lesson_section": "6.2 Cloud Security Posture Management (CSPM)",
+      "asset": "Cloud object storage bucket holding encrypted application backups",
+      "threat": "Cloud misconfiguration leaving storage bucket permissions open to public read access",
+      "control": "Enforce workstation screen-lock timeout after five minutes of user inactivity",
+      "residual_risk": "Publicly readable bucket settings remain exposed because workstation screen locking does not assess or enforce cloud posture."
+    },
+    {
+      "scenario_id": "m6-container-missing-asset",
+      "lesson_section": "6.1 Container security & 6.2 CNAPP",
+      "asset": "",
+      "threat": "Container escape or lateral movement from an unisolated privileged container runtime",
+      "control": "Enforce container runtime isolation with namespaces, cgroups, RBAC, and image scanning",
+      "residual_risk": "Shared host kernel flaws still require continuous runtime monitoring and timely host patching."
+    }
+  ]
+}

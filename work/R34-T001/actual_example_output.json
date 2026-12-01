@@ -1,0 +1,59 @@
+{
+  "lab": "R34-T001",
+  "lesson_item": "6.3 End of module quiz.md",
+  "mode": "local_simulation_structural_rubric",
+  "external_services": "none",
+  "limitations": "Local deterministic rubric checks required fields and Module 6 keyword-domain alignment only. Human review is required to judge explanation depth, accuracy, and residual-risk acceptability. No model, cloud API, or hardware tool is used.",
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "flagged_for_review": 1,
+    "failed": 1
+  },
+  "results": [
+    {
+      "scenario_id": "m6-patching-complete",
+      "lesson_section": "6.1 Patching & 6.2 Vulnerability management",
+      "status": "PASS",
+      "missing_fields": [],
+      "matched_threat_domains": [
+        "patching_vulnerability"
+      ],
+      "matched_control_domains": [
+        "patching_vulnerability"
+      ],
+      "human_review_required": true,
+      "rubric_reason": "Structural rubric passed for aligned domain(s) (patching_vulnerability); human review still required to judge explanation quality and residual risk."
+    },
+    {
+      "scenario_id": "m6-cspm-unrelated-control",
+      "lesson_section": "6.2 Cloud Security Posture Management (CSPM)",
+      "status": "FLAG_FOR_REVIEW",
+      "missing_fields": [],
+      "matched_threat_domains": [
+        "cloud_posture"
+      ],
+      "matched_control_domains": [
+        "endpoint_hygiene"
+      ],
+      "human_review_required": true,
+      "rubric_reason": "Flagged for review: stated control (endpoint_hygiene) does not align with named threat domain(s) (cloud_posture)."
+    },
+    {
+      "scenario_id": "m6-container-missing-asset",
+      "lesson_section": "6.1 Container security & 6.2 CNAPP",
+      "status": "FAIL",
+      "missing_fields": [
+        "asset"
+      ],
+      "matched_threat_domains": [
+        "container_runtime"
+      ],
+      "matched_control_domains": [
+        "container_runtime"
+      ],
+      "human_review_required": true,
+      "rubric_reason": "Structural check failed: missing required field(s) [asset]. Risk analysis requires identifying the asset, threat, control, and residual risk."
+    }
+  ]
+}

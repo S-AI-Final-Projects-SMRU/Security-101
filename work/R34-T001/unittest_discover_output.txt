@@ -1,0 +1,20 @@
+$ python3 -m unittest discover -s ./applied-labs/r34-t001 -p "test_*.py" -v
+test_cli_custom_passing_input_with_require_pass_exits_zero (test_example.TestCliAndSubprocessChecks.test_cli_custom_passing_input_with_require_pass_exits_zero) ... ok
+test_cli_default_run_succeeds_in_fresh_process (test_example.TestCliAndSubprocessChecks.test_cli_default_run_succeeds_in_fresh_process) ... ok
+test_cli_missing_input_file_exits_nonzero (test_example.TestCliAndSubprocessChecks.test_cli_missing_input_file_exits_nonzero) ... ok
+test_cli_require_pass_exits_nonzero_on_mixed_fixture (test_example.TestCliAndSubprocessChecks.test_cli_require_pass_exits_nonzero_on_mixed_fixture) ... ok
+test_deliberate_wrong_result_causes_unittest_nonzero_exit (test_example.TestCliAndSubprocessChecks.test_deliberate_wrong_result_causes_unittest_nonzero_exit) ... ok
+test_boundary_missing_residual_risk_fails (test_example.TestScenarioRubric.test_boundary_missing_residual_risk_fails) ... ok
+test_boundary_unknown_threat_domain_is_flagged_for_review (test_example.TestScenarioRubric.test_boundary_unknown_threat_domain_is_flagged_for_review) ... ok
+test_boundary_whitespace_asset_fails (test_example.TestScenarioRubric.test_boundary_whitespace_asset_fails) ... ok
+test_complete_aligned_scenario_passes_and_requires_human_review (test_example.TestScenarioRubric.test_complete_aligned_scenario_passes_and_requires_human_review) ... ok
+test_default_fixture_contains_three_module6_scenarios (test_example.TestScenarioRubric.test_default_fixture_contains_three_module6_scenarios) ... ok
+test_missing_asset_fails (test_example.TestScenarioRubric.test_missing_asset_fails) ... ok
+test_non_mapping_scenario_raises_type_error (test_example.TestScenarioRubric.test_non_mapping_scenario_raises_type_error) ... ok
+test_unrelated_control_is_flagged_for_review (test_example.TestScenarioRubric.test_unrelated_control_is_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.148s
+
+OK
+EXIT_CODE=0
