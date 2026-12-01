@@ -22,7 +22,7 @@ Inputs and expected verdicts are in [`inputs_and_expected.json`](./inputs_and_ex
 
 ## Runs checked
 
-- `python3 -m unittest discover -s ./applied-labs/r34-t001 -p "test_*.py" -v` (saved in [`unittest_discover_output.txt`](./unittest_discover_output.txt)): ran 13 tests, all passed, `EXIT_CODE=0`.
+- `python3 -m unittest discover -s ./applied-labs/r34-t001 -p "test_*.py" -v` (saved in [`unittest_discover_output.txt`](./unittest_discover_output.txt)): ran 14 tests, all passed, `EXIT_CODE=0`.
 - Failure exit checks (saved in [`failure_exit_checks.txt`](./failure_exit_checks.txt)):
   - `python3 ./applied-labs/r34-t001/example.py --require-pass` exited with `EXIT_CODE=1` on the mixed fixture.
   - A deliberate wrong assertion (`assertEqual(res.status, "PASS")` when `asset` is empty) ran 1 test, failed (`FAILED (failures=1)`), and exited with `EXIT_CODE=1`.

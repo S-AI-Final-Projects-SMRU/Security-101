@@ -82,6 +82,21 @@ class TestScenarioRubric(unittest.TestCase):
         self.assertEqual(result.matched_threat_domains, [])
         self.assertTrue(result.human_review_required)
 
+    def test_boundary_unrelated_control_mentioning_container_word_is_flagged(self) -> None:
+        scenario = {
+            "scenario_id": "m6-container-unrelated-word",
+            "lesson_section": "6.1 Container security & 6.2 CNAPP",
+            "asset": "Production Kubernetes worker node",
+            "threat": "Container escape from a privileged runtime",
+            "control": "Keep the container team seating chart updated monthly",
+            "residual_risk": "Privilege escalation risk remains until runtime controls are applied.",
+        }
+        result = example.evaluate_scenario(scenario)
+        self.assertEqual(result.status, example.STATUS_FLAG_FOR_REVIEW)
+        self.assertEqual(result.matched_threat_domains, ["container_runtime"])
+        self.assertEqual(result.matched_control_domains, [])
+        self.assertTrue(result.human_review_required)
+
     def test_non_mapping_scenario_raises_type_error(self) -> None:
         with self.assertRaises(TypeError):
             example.evaluate_scenario("not-a-dict")  # type: ignore[arg-type]

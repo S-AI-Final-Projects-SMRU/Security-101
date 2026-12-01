@@ -95,7 +95,8 @@ LESSON_CONCEPT_DOMAINS: dict[str, ConceptDomain] = {
             "exposed secret",
         ),
         control_terms=(
-            "container",
+            "container isolation",
+            "container scanning",
             "image scan",
             "image scanning",
             "namespace",

@@ -6,6 +6,7 @@ test_cli_require_pass_exits_nonzero_on_mixed_fixture (test_example.TestCliAndSub
 test_deliberate_wrong_result_causes_unittest_nonzero_exit (test_example.TestCliAndSubprocessChecks.test_deliberate_wrong_result_causes_unittest_nonzero_exit) ... ok
 test_boundary_missing_residual_risk_fails (test_example.TestScenarioRubric.test_boundary_missing_residual_risk_fails) ... ok
 test_boundary_unknown_threat_domain_is_flagged_for_review (test_example.TestScenarioRubric.test_boundary_unknown_threat_domain_is_flagged_for_review) ... ok
+test_boundary_unrelated_control_mentioning_container_word_is_flagged (test_example.TestScenarioRubric.test_boundary_unrelated_control_mentioning_container_word_is_flagged) ... ok
 test_boundary_whitespace_asset_fails (test_example.TestScenarioRubric.test_boundary_whitespace_asset_fails) ... ok
 test_complete_aligned_scenario_passes_and_requires_human_review (test_example.TestScenarioRubric.test_complete_aligned_scenario_passes_and_requires_human_review) ... ok
 test_default_fixture_contains_three_module6_scenarios (test_example.TestScenarioRubric.test_default_fixture_contains_three_module6_scenarios) ... ok
@@ -14,7 +15,7 @@ test_non_mapping_scenario_raises_type_error (test_example.TestScenarioRubric.tes
 test_unrelated_control_is_flagged_for_review (test_example.TestScenarioRubric.test_unrelated_control_is_flagged_for_review) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.148s
+Ran 14 tests in 0.139s
 
 OK
 EXIT_CODE=0
