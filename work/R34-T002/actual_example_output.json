@@ -1,0 +1,118 @@
+{
+  "lab": "R34-T002",
+  "lesson_item": "2.3 IAM capabilities.md",
+  "mode": "local_simulation_policy_matrix",
+  "external_services": "none",
+  "limitations": "Local deterministic simulation only: evaluates exact case-sensitive string matching over a static role/action/resource matrix using Python's standard library. Does not perform authentication (MFA, SSO, biometrics), directory lookup, group inheritance, wildcard matching, adaptive context, PAM, or real cloud IAM API calls.",
+  "policy_summary": {
+    "total_rules": 5,
+    "allow_rules": 4,
+    "deny_rules": 1,
+    "known_roles": [
+      "editor",
+      "reader"
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "allowed": 1,
+    "denied": 4,
+    "expected_checked": 5,
+    "expected_mismatches": 0,
+    "by_category": {
+      "valid": 1,
+      "boundary": 2,
+      "invalid": 2
+    },
+    "by_reason_code": {
+      "EXPLICIT_ALLOW": 1,
+      "DEFAULT_DENY": 1,
+      "EXPLICIT_DENY_OVERRIDES_ALLOW": 1,
+      "UNKNOWN_ROLE_DENIED": 1,
+      "INVALID_REQUEST": 1
+    }
+  },
+  "results": [
+    {
+      "case_id": "valid-reader-read-public",
+      "category": "valid",
+      "role": "reader",
+      "action": "read",
+      "resource": "public",
+      "decision": "ALLOW",
+      "allowed": true,
+      "reason_code": "EXPLICIT_ALLOW",
+      "matched_allow_rules": [
+        "allow-reader-read-public"
+      ],
+      "matched_deny_rules": [],
+      "boundary_explanation": "Valid boundary -> ALLOW: request ('reader', 'read', 'public') matched allow rule(s) ['allow-reader-read-public'] and 0 deny rules.",
+      "expected_decision": "ALLOW",
+      "matches_expected": true
+    },
+    {
+      "case_id": "boundary-reader-write-public",
+      "category": "boundary",
+      "role": "reader",
+      "action": "write",
+      "resource": "public",
+      "decision": "DENY",
+      "allowed": false,
+      "reason_code": "DEFAULT_DENY",
+      "matched_allow_rules": [],
+      "matched_deny_rules": [],
+      "boundary_explanation": "Default-deny boundary -> DENY: role 'reader' is known in the matrix, but no allow rule grants ('write', 'public'); ungranted tuples fail closed.",
+      "expected_decision": "DENY",
+      "matches_expected": true
+    },
+    {
+      "case_id": "boundary-explicit-deny-overrides-allow",
+      "category": "boundary",
+      "role": "editor",
+      "action": "read",
+      "resource": "restricted",
+      "decision": "DENY",
+      "allowed": false,
+      "reason_code": "EXPLICIT_DENY_OVERRIDES_ALLOW",
+      "matched_allow_rules": [
+        "allow-editor-read-restricted"
+      ],
+      "matched_deny_rules": [
+        "deny-editor-read-restricted"
+      ],
+      "boundary_explanation": "Conflict boundary -> DENY: request ('editor', 'read', 'restricted') matched allow rule(s) ['allow-editor-read-restricted'] AND explicit deny rule(s) ['deny-editor-read-restricted']; explicit deny overrides matching allow.",
+      "expected_decision": "DENY",
+      "matches_expected": true
+    },
+    {
+      "case_id": "invalid-unknown-role",
+      "category": "invalid",
+      "role": "guest",
+      "action": "read",
+      "resource": "public",
+      "decision": "DENY",
+      "allowed": false,
+      "reason_code": "UNKNOWN_ROLE_DENIED",
+      "matched_allow_rules": [],
+      "matched_deny_rules": [],
+      "boundary_explanation": "Fail-closed DENY: role 'guest' is not defined in known matrix roles ['editor', 'reader'], so access to ('read', 'public') is denied.",
+      "expected_decision": "DENY",
+      "matches_expected": true
+    },
+    {
+      "case_id": "invalid-empty-role",
+      "category": "invalid",
+      "role": "",
+      "action": "read",
+      "resource": "public",
+      "decision": "DENY",
+      "allowed": false,
+      "reason_code": "INVALID_REQUEST",
+      "matched_allow_rules": [],
+      "matched_deny_rules": [],
+      "boundary_explanation": "Fail-closed DENY on malformed request: invalid field(s) [role (empty)]. Policy evaluation requires clean non-empty strings.",
+      "expected_decision": "DENY",
+      "matches_expected": true
+    }
+  ]
+}

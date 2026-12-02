@@ -1,0 +1,23 @@
+$ python3 -m unittest discover -s ./applied-labs/r34-t002 -p "test_*.py" -v
+test_boundary_case_sensitivity_does_not_implicitly_allow (test_example.TestAccessPolicyMatrix.test_boundary_case_sensitivity_does_not_implicitly_allow) ... ok
+test_boundary_editor_write_public_is_allowed_and_restricted_without_rule_is_denied (test_example.TestAccessPolicyMatrix.test_boundary_editor_write_public_is_allowed_and_restricted_without_rule_is_denied) ... ok
+test_boundary_explicit_deny_without_allow_returns_explicit_deny (test_example.TestAccessPolicyMatrix.test_boundary_explicit_deny_without_allow_returns_explicit_deny) ... ok
+test_default_fixture_summary_and_simulation_metadata (test_example.TestAccessPolicyMatrix.test_default_fixture_summary_and_simulation_metadata) ... ok
+test_explicit_deny_overrides_matching_allow_regardless_of_rule_order (test_example.TestAccessPolicyMatrix.test_explicit_deny_overrides_matching_allow_regardless_of_rule_order) ... ok
+test_invalid_empty_or_whitespace_or_nonstr_fields_fail_closed (test_example.TestAccessPolicyMatrix.test_invalid_empty_or_whitespace_or_nonstr_fields_fail_closed) ... ok
+test_malformed_policy_effect_raises_value_error (test_example.TestAccessPolicyMatrix.test_malformed_policy_effect_raises_value_error) ... ok
+test_non_mapping_request_raises_type_error (test_example.TestAccessPolicyMatrix.test_non_mapping_request_raises_type_error) ... ok
+test_reader_cannot_write_public_default_deny (test_example.TestAccessPolicyMatrix.test_reader_cannot_write_public_default_deny) ... ok
+test_reader_may_read_public (test_example.TestAccessPolicyMatrix.test_reader_may_read_public) ... ok
+test_unknown_role_is_denied (test_example.TestAccessPolicyMatrix.test_unknown_role_is_denied) ... ok
+test_cli_check_expected_exits_nonzero_on_deliberate_wrong_expectation (test_example.TestFreshProcessCliAndFailureExits.test_cli_check_expected_exits_nonzero_on_deliberate_wrong_expectation) ... ok
+test_cli_default_check_expected_succeeds_in_fresh_process (test_example.TestFreshProcessCliAndFailureExits.test_cli_default_check_expected_succeeds_in_fresh_process) ... ok
+test_cli_missing_input_file_exits_nonzero (test_example.TestFreshProcessCliAndFailureExits.test_cli_missing_input_file_exits_nonzero) ... ok
+test_cli_require_allow_exits_nonzero_on_mixed_fixture (test_example.TestFreshProcessCliAndFailureExits.test_cli_require_allow_exits_nonzero_on_mixed_fixture) ... ok
+test_deliberate_wrong_unittest_assertion_exits_nonzero (test_example.TestFreshProcessCliAndFailureExits.test_deliberate_wrong_unittest_assertion_exits_nonzero) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.146s
+
+OK
+EXIT_CODE=0
