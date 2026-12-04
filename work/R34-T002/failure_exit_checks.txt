@@ -1,0 +1,58 @@
+=== Check 1: CLI --require-allow on mixed 5-case fixture ===
+$ python3 ./applied-labs/r34-t002/example.py --require-allow
+EXIT_CODE=1
+
+=== Check 2: CLI --check-expected with deliberate wrong expectation ===
+$ python3 ./applied-labs/r34-t002/example.py --input <wrong_expectation.json> --check-expected
+{
+  "summary": {
+    "total": 1,
+    "allowed": 0,
+    "denied": 1,
+    "expected_checked": 1,
+    "expected_mismatches": 1,
+    "by_category": {
+      "unspecified": 1
+    },
+    "by_reason_code": {
+      "DEFAULT_DENY": 1
+    }
+  },
+  "result": {
+    "case_id": "wrong-reader-write",
+    "category": "unspecified",
+    "role": "reader",
+    "action": "write",
+    "resource": "public",
+    "decision": "DENY",
+    "allowed": false,
+    "reason_code": "DEFAULT_DENY",
+    "matched_allow_rules": [],
+    "matched_deny_rules": [],
+    "boundary_explanation": "Default-deny boundary -> DENY: role 'reader' is known in the matrix, but no allow rule grants ('write', 'public'); ungranted tuples fail closed.",
+    "expected_decision": "ALLOW",
+    "matches_expected": false
+  }
+}
+EXIT_CODE=1
+
+=== Check 3: Deliberate wrong assertion in unittest ===
+$ python3 -c "import sys, unittest; sys.path.insert(0, './applied-labs/r34-t002'); import example; ..."
+F
+======================================================================
+FAIL: test_wrong_decision (__main__.DeliberateWrongCheck.test_wrong_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 8, in test_wrong_decision
+    self.assertEqual(res.decision, example.DECISION_ALLOW)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DENY' != 'ALLOW'
+- DENY
++ ALLOW
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT_CODE=1

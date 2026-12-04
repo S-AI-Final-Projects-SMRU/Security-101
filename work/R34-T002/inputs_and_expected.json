@@ -1,0 +1,112 @@
+{
+  "lab": "R34-T002",
+  "mode": "local_simulation_policy_matrix",
+  "expected_summary": {
+    "total": 5,
+    "allowed": 1,
+    "denied": 4,
+    "expected_checked": 5,
+    "expected_mismatches": 0
+  },
+  "expected_decisions_by_id": {
+    "valid-reader-read-public": {
+      "decision": "ALLOW",
+      "reason_code": "EXPLICIT_ALLOW"
+    },
+    "boundary-reader-write-public": {
+      "decision": "DENY",
+      "reason_code": "DEFAULT_DENY"
+    },
+    "boundary-explicit-deny-overrides-allow": {
+      "decision": "DENY",
+      "reason_code": "EXPLICIT_DENY_OVERRIDES_ALLOW"
+    },
+    "invalid-unknown-role": {
+      "decision": "DENY",
+      "reason_code": "UNKNOWN_ROLE_DENIED"
+    },
+    "invalid-empty-role": {
+      "decision": "DENY",
+      "reason_code": "INVALID_REQUEST"
+    }
+  },
+  "policy_matrix": [
+    {
+      "rule_id": "allow-reader-read-public",
+      "role": "reader",
+      "action": "read",
+      "resource": "public",
+      "effect": "allow"
+    },
+    {
+      "rule_id": "allow-editor-read-public",
+      "role": "editor",
+      "action": "read",
+      "resource": "public",
+      "effect": "allow"
+    },
+    {
+      "rule_id": "allow-editor-write-public",
+      "role": "editor",
+      "action": "write",
+      "resource": "public",
+      "effect": "allow"
+    },
+    {
+      "rule_id": "allow-editor-read-restricted",
+      "role": "editor",
+      "action": "read",
+      "resource": "restricted",
+      "effect": "allow"
+    },
+    {
+      "rule_id": "deny-editor-read-restricted",
+      "role": "editor",
+      "action": "read",
+      "resource": "restricted",
+      "effect": "deny"
+    }
+  ],
+  "requests": [
+    {
+      "case_id": "valid-reader-read-public",
+      "category": "valid",
+      "role": "reader",
+      "action": "read",
+      "resource": "public",
+      "expected_decision": "ALLOW"
+    },
+    {
+      "case_id": "boundary-reader-write-public",
+      "category": "boundary",
+      "role": "reader",
+      "action": "write",
+      "resource": "public",
+      "expected_decision": "DENY"
+    },
+    {
+      "case_id": "boundary-explicit-deny-overrides-allow",
+      "category": "boundary",
+      "role": "editor",
+      "action": "read",
+      "resource": "restricted",
+      "expected_decision": "DENY"
+    },
+    {
+      "case_id": "invalid-unknown-role",
+      "category": "invalid",
+      "role": "guest",
+      "action": "read",
+      "resource": "public",
+      "expected_decision": "DENY"
+    },
+    {
+      "case_id": "invalid-empty-role",
+      "category": "invalid",
+      "role": "",
+      "action": "read",
+      "resource": "public",
+      "expected_decision": "DENY"
+    }
+  ]
+}
