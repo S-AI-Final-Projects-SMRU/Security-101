@@ -1,0 +1,119 @@
+{
+  "lab": "R34-T003",
+  "mode": "local_contract_typed_tool_dispatch",
+  "cases": [
+    {
+      "call_id": "valid-add",
+      "category": "normal",
+      "payload": {
+        "tool": "add",
+        "args": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "expected": {
+        "ok": true,
+        "result": 5,
+        "error_code": null,
+        "executed_tool": "add"
+      }
+    },
+    {
+      "call_id": "valid-multiply",
+      "category": "normal",
+      "payload": {
+        "tool": "multiply",
+        "args": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "expected": {
+        "ok": true,
+        "result": 6,
+        "error_code": null,
+        "executed_tool": "multiply"
+      }
+    },
+    {
+      "call_id": "boundary-negative-float-add",
+      "category": "boundary",
+      "payload": {
+        "tool": "add",
+        "args": {
+          "a": -1.5,
+          "b": 1.5
+        }
+      },
+      "expected": {
+        "ok": true,
+        "result": 0.0,
+        "error_code": null,
+        "executed_tool": "add"
+      }
+    },
+    {
+      "call_id": "invalid-unknown-tool",
+      "category": "failure",
+      "payload": {
+        "tool": "delete_logs",
+        "args": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "UNKNOWN_TOOL",
+        "executed_tool": null
+      }
+    },
+    {
+      "call_id": "invalid-string-a",
+      "category": "failure",
+      "payload": {
+        "tool": "add",
+        "args": {
+          "a": "2",
+          "b": 3
+        }
+      },
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_ARGUMENTS",
+        "executed_tool": null
+      }
+    },
+    {
+      "call_id": "boundary-bool-arg",
+      "category": "boundary",
+      "payload": {
+        "tool": "multiply",
+        "args": {
+          "a": true,
+          "b": 3
+        }
+      },
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_ARGUMENTS",
+        "executed_tool": null
+      }
+    },
+    {
+      "call_id": "invalid-malformed-json",
+      "category": "failure",
+      "payload": "{bad json",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_JSON",
+        "executed_tool": null
+      }
+    }
+  ]
+}

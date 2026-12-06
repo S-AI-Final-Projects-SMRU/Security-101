@@ -1,0 +1,81 @@
+=== Check 1: CLI --require-ok on mixed 7-case fixture ===
+$ python3 ./applied-labs/r34-t003/example.py --require-ok
+EXIT_CODE=1
+
+=== Check 2: CLI --check-comparison with deliberate wrong expected table ===
+$ python3 ./applied-labs/r34-t003/example.py --input <wrong_expected.json> --check-comparison
+{
+  "lab": "R34-T003",
+  "lesson_item": "4.3 SecOps capabilities.md",
+  "mode": "local_contract_typed_tool_dispatch",
+  "external_services": "none",
+  "allowlist": [
+    "add",
+    "multiply"
+  ],
+  "limitations": "Local deterministic contract fixture using Python's standard library only. Models explicit allowlist dispatch and numeric schema validation for add(a,b) and multiply(a,b). Not a full MCP transport implementation and does not call SIEM, XDR, SOAR, LLM, cloud, or hardware services.",
+  "execution_trace": [
+    "add"
+  ],
+  "summary": {
+    "total": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "executions_count": 1,
+    "executions_blocked": 0,
+    "comparison_matches": 0,
+    "comparison_mismatches": 1
+  },
+  "results": [
+    {
+      "call_id": "wrong-add",
+      "category": "custom",
+      "input": {
+        "tool": "add",
+        "args": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "direct": {
+        "call_id": "wrong-add",
+        "ok": true,
+        "tool": "add",
+        "args": {
+          "a": 2,
+          "b": 3
+        },
+        "result": 5,
+        "executed_tool": "add",
+        "error": null
+      },
+      "reference": {
+        "source": "inline_expected_table",
+        "ok": true,
+        "result": 999,
+        "error_code": null,
+        "executed_tool": "add"
+      },
+      "approaches_agree": false
+    }
+  ]
+}
+EXIT_CODE=1
+
+=== Check 3: Deliberate wrong-result assertion in unittest ===
+$ python3 -c "import sys, unittest; sys.path.insert(0, './applied-labs/r34-t003'); import example; ..."
+F
+======================================================================
+FAIL: test_wrong_add (__main__.DeliberateWrongAssertion.test_wrong_add)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 5, in test_wrong_add
+    self.assertEqual(res.result, 6)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 5 != 6
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT_CODE=1
