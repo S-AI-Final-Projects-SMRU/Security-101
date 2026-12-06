@@ -1,0 +1,20 @@
+$ python3 -m unittest discover -s ./applied-labs/r34-t003 -p "test_*.py" -v
+test_cli_check_comparison_exits_nonzero_on_wrong_expected_table (test_example.TestCliFreshProcessChecks.test_cli_check_comparison_exits_nonzero_on_wrong_expected_table) ... ok
+test_cli_check_comparison_passes_in_fresh_process (test_example.TestCliFreshProcessChecks.test_cli_check_comparison_passes_in_fresh_process) ... ok
+test_cli_require_ok_exits_nonzero_on_mixed_fixture (test_example.TestCliFreshProcessChecks.test_cli_require_ok_exits_nonzero_on_mixed_fixture) ... ok
+test_deliberate_wrong_unittest_assertion_exits_nonzero (test_example.TestCliFreshProcessChecks.test_deliberate_wrong_unittest_assertion_exits_nonzero) ... ok
+test_add_returns_five (test_example.TestTypedToolDispatch.test_add_returns_five) ... ok
+test_boundary_bool_nan_missing_and_extra_args_fail_closed (test_example.TestTypedToolDispatch.test_boundary_bool_nan_missing_and_extra_args_fail_closed) ... ok
+test_boundary_negative_and_float_values_succeed (test_example.TestTypedToolDispatch.test_boundary_negative_and_float_values_succeed) ... ok
+test_deliberate_wrong_expected_result_triggers_comparison_mismatch (test_example.TestTypedToolDispatch.test_deliberate_wrong_expected_result_triggers_comparison_mismatch) ... ok
+test_malformed_json_and_bad_envelope_fail_without_execution (test_example.TestTypedToolDispatch.test_malformed_json_and_bad_envelope_fail_without_execution) ... ok
+test_multiply_returns_six (test_example.TestTypedToolDispatch.test_multiply_returns_six) ... ok
+test_string_a_returns_structured_error_and_executes_nothing (test_example.TestTypedToolDispatch.test_string_a_returns_structured_error_and_executes_nothing) ... ok
+test_two_approaches_agree_on_identical_fixture_inputs (test_example.TestTypedToolDispatch.test_two_approaches_agree_on_identical_fixture_inputs) ... ok
+test_unknown_tool_returns_structured_error_and_executes_nothing (test_example.TestTypedToolDispatch.test_unknown_tool_returns_structured_error_and_executes_nothing) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.123s
+
+OK
+EXIT_CODE=0

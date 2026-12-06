@@ -1,0 +1,5 @@
+python3: Python 3.15.2
+git: git version 2.54.0 (Apple Git-157)
+uname: Darwin 27.2.0 arm64
+branch: R34-T003
+base_commit: 077589363e489f348992410196445242f59e2864

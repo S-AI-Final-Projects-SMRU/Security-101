@@ -1,0 +1,268 @@
+{
+  "lab": "R34-T003",
+  "lesson_item": "4.3 SecOps capabilities.md",
+  "mode": "local_contract_typed_tool_dispatch",
+  "external_services": "none",
+  "allowlist": [
+    "add",
+    "multiply"
+  ],
+  "limitations": "Local deterministic contract fixture using Python's standard library only. Models explicit allowlist dispatch and numeric schema validation for add(a,b) and multiply(a,b). Not a full MCP transport implementation and does not call SIEM, XDR, SOAR, LLM, cloud, or hardware services.",
+  "execution_trace": [
+    "add",
+    "multiply",
+    "add"
+  ],
+  "summary": {
+    "total": 7,
+    "succeeded": 3,
+    "failed": 4,
+    "executions_count": 3,
+    "executions_blocked": 4,
+    "comparison_matches": 7,
+    "comparison_mismatches": 0
+  },
+  "results": [
+    {
+      "call_id": "valid-add",
+      "category": "normal",
+      "input": {
+        "tool": "add",
+        "args": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "direct": {
+        "call_id": "valid-add",
+        "ok": true,
+        "tool": "add",
+        "args": {
+          "a": 2,
+          "b": 3
+        },
+        "result": 5,
+        "executed_tool": "add",
+        "error": null
+      },
+      "reference": {
+        "ok": true,
+        "result": 5,
+        "error_code": null,
+        "executed_tool": "add",
+        "independent_calc": 5,
+        "source": "reference_table_and_independent_calc"
+      },
+      "approaches_agree": true
+    },
+    {
+      "call_id": "valid-multiply",
+      "category": "normal",
+      "input": {
+        "tool": "multiply",
+        "args": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "direct": {
+        "call_id": "valid-multiply",
+        "ok": true,
+        "tool": "multiply",
+        "args": {
+          "a": 2,
+          "b": 3
+        },
+        "result": 6,
+        "executed_tool": "multiply",
+        "error": null
+      },
+      "reference": {
+        "ok": true,
+        "result": 6,
+        "error_code": null,
+        "executed_tool": "multiply",
+        "independent_calc": 6,
+        "source": "reference_table_and_independent_calc"
+      },
+      "approaches_agree": true
+    },
+    {
+      "call_id": "boundary-negative-float-add",
+      "category": "boundary",
+      "input": {
+        "tool": "add",
+        "args": {
+          "a": -1.5,
+          "b": 1.5
+        }
+      },
+      "direct": {
+        "call_id": "boundary-negative-float-add",
+        "ok": true,
+        "tool": "add",
+        "args": {
+          "a": -1.5,
+          "b": 1.5
+        },
+        "result": 0.0,
+        "executed_tool": "add",
+        "error": null
+      },
+      "reference": {
+        "ok": true,
+        "result": 0.0,
+        "error_code": null,
+        "executed_tool": "add",
+        "independent_calc": 0.0,
+        "source": "reference_table_and_independent_calc"
+      },
+      "approaches_agree": true
+    },
+    {
+      "call_id": "invalid-unknown-tool",
+      "category": "failure",
+      "input": {
+        "tool": "delete_logs",
+        "args": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "direct": {
+        "call_id": "invalid-unknown-tool",
+        "ok": false,
+        "tool": "delete_logs",
+        "args": {
+          "a": 2,
+          "b": 3
+        },
+        "result": null,
+        "executed_tool": null,
+        "error": {
+          "code": "UNKNOWN_TOOL",
+          "message": "Tool 'delete_logs' is not in the explicit allowlist ['add', 'multiply'].",
+          "details": {
+            "tool": "delete_logs",
+            "allowlist": [
+              "add",
+              "multiply"
+            ]
+          }
+        }
+      },
+      "reference": {
+        "ok": false,
+        "result": null,
+        "error_code": "UNKNOWN_TOOL",
+        "executed_tool": null,
+        "source": "reference_expected_table"
+      },
+      "approaches_agree": true
+    },
+    {
+      "call_id": "invalid-string-a",
+      "category": "failure",
+      "input": {
+        "tool": "add",
+        "args": {
+          "a": "2",
+          "b": 3
+        }
+      },
+      "direct": {
+        "call_id": "invalid-string-a",
+        "ok": false,
+        "tool": "add",
+        "args": {
+          "a": "2",
+          "b": 3
+        },
+        "result": null,
+        "executed_tool": null,
+        "error": {
+          "code": "INVALID_ARGUMENTS",
+          "message": "Argument 'a' must be a finite int or float (not str).",
+          "details": {
+            "field": "a",
+            "received_type": "str"
+          }
+        }
+      },
+      "reference": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_ARGUMENTS",
+        "executed_tool": null,
+        "source": "reference_expected_table"
+      },
+      "approaches_agree": true
+    },
+    {
+      "call_id": "boundary-bool-arg",
+      "category": "boundary",
+      "input": {
+        "tool": "multiply",
+        "args": {
+          "a": true,
+          "b": 3
+        }
+      },
+      "direct": {
+        "call_id": "boundary-bool-arg",
+        "ok": false,
+        "tool": "multiply",
+        "args": {
+          "a": true,
+          "b": 3
+        },
+        "result": null,
+        "executed_tool": null,
+        "error": {
+          "code": "INVALID_ARGUMENTS",
+          "message": "Argument 'a' must be a finite int or float (not bool).",
+          "details": {
+            "field": "a",
+            "received_type": "bool"
+          }
+        }
+      },
+      "reference": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_ARGUMENTS",
+        "executed_tool": null,
+        "source": "reference_expected_table"
+      },
+      "approaches_agree": true
+    },
+    {
+      "call_id": "invalid-malformed-json",
+      "category": "failure",
+      "input": "{bad json",
+      "direct": {
+        "call_id": "invalid-malformed-json",
+        "ok": false,
+        "tool": null,
+        "args": null,
+        "result": null,
+        "executed_tool": null,
+        "error": {
+          "code": "INVALID_JSON",
+          "message": "Malformed JSON tool call: Expecting property name enclosed in double quotes.",
+          "details": {
+            "position": 1
+          }
+        }
+      },
+      "reference": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_JSON",
+        "executed_tool": null,
+        "source": "reference_expected_table"
+      },
+      "approaches_agree": true
+    }
+  ]
+}
