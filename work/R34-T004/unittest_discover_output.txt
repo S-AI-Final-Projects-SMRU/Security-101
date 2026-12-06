@@ -1,0 +1,18 @@
+$ python3 -m unittest discover -s ./applied-labs/r34-t004 -p "test_*.py" -v
+test_baseline_client_server_intersection_negotiates_only_tools (test_example.TestCapabilityNegotiationAndInvariants.test_baseline_client_server_intersection_negotiates_only_tools) ... ok
+test_boundary_disjoint_sets_negotiate_empty_and_reject_all (test_example.TestCapabilityNegotiationAndInvariants.test_boundary_disjoint_sets_negotiate_empty_and_reject_all) ... ok
+test_boundary_invalid_blank_or_non_string_capability_invocation (test_example.TestCapabilityNegotiationAndInvariants.test_boundary_invalid_blank_or_non_string_capability_invocation) ... ok
+test_failure_invoke_before_negotiate_is_rejected_before_dispatch (test_example.TestCapabilityNegotiationAndInvariants.test_failure_invoke_before_negotiate_is_rejected_before_dispatch) ... ok
+test_intermediate_state_trace_records_every_step_accurately (test_example.TestCapabilityNegotiationAndInvariants.test_intermediate_state_trace_records_every_step_accurately) ... ok
+test_invariant_checker_detects_corrupted_output_or_trace (test_example.TestCapabilityNegotiationAndInvariants.test_invariant_checker_detects_corrupted_output_or_trace) ... ok
+test_cli_check_invariants_passes_in_fresh_process (test_example.TestCliFreshProcessChecks.test_cli_check_invariants_passes_in_fresh_process) ... ok
+test_cli_custom_passing_input_with_require_all_allowed_exits_zero (test_example.TestCliFreshProcessChecks.test_cli_custom_passing_input_with_require_all_allowed_exits_zero) ... ok
+test_cli_invalid_input_file_exits_nonzero (test_example.TestCliFreshProcessChecks.test_cli_invalid_input_file_exits_nonzero) ... ok
+test_cli_require_all_allowed_exits_nonzero_on_mixed_fixture (test_example.TestCliFreshProcessChecks.test_cli_require_all_allowed_exits_nonzero_on_mixed_fixture) ... ok
+test_deliberate_wrong_unittest_assertion_exits_nonzero (test_example.TestCliFreshProcessChecks.test_deliberate_wrong_unittest_assertion_exits_nonzero) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.342s
+
+OK
+EXIT_CODE=0
