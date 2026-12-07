@@ -1,0 +1,21 @@
+=== Check 1: CLI --require-all-allowed on mixed 3-scenario fixture ===
+$ python3 ./applied-labs/r34-t004/example.py --require-all-allowed
+EXIT_CODE=1
+
+=== Check 2: Deliberate wrong-result assertion in unittest ===
+$ python3 -c "import sys, unittest; sys.path.insert(0, './applied-labs/r34-t004'); import example; ..."
+F
+======================================================================
+FAIL: test_expect_resources_allowed (__main__.DeliberateWrongAssertion.test_expect_resources_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 5, in test_expect_resources_allowed
+    self.assertTrue(res['final_output']['invocations'][1]['dispatched'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT_CODE=1

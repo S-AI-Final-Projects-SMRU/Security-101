@@ -1,0 +1,407 @@
+{
+  "lab": "R34-T004",
+  "lesson_item": "3.2 Networking zero trust architecture.md",
+  "mode": "local_simulation_capability_negotiation",
+  "external_services": "none",
+  "limitations": "Local deterministic state-machine fixture using Python's standard library only. Simulates capability discovery, set intersection, and pre-dispatch gating in memory. Does not implement network segmentation, VLANs, TLS/E2E encryption, SASE/ZTNA gateways, MCP transport, or live remote tool execution.",
+  "summary": {
+    "scenarios_total": 3,
+    "invariants_passed": 3,
+    "invariants_failed": 0,
+    "invocations_total": 5,
+    "invocations_allowed": 1,
+    "invocations_rejected_before_dispatch": 4
+  },
+  "results": [
+    {
+      "scenario_id": "baseline-tools-and-rejected-resources",
+      "category": "normal_and_rejection",
+      "inputs": {
+        "client_capabilities": [
+          "resources",
+          "tools"
+        ],
+        "server_capabilities": [
+          "prompts",
+          "tools"
+        ],
+        "skip_negotiate": false,
+        "invocations": [
+          "tools",
+          "resources",
+          "prompts"
+        ]
+      },
+      "state_trace": [
+        {
+          "step_index": 0,
+          "action": "init",
+          "phase": "INIT",
+          "client_capabilities": [],
+          "server_capabilities": [],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED",
+          "dispatch_count": 0,
+          "requested_capability": null,
+          "last_decision": null,
+          "last_reason_code": null,
+          "last_dispatched": false
+        },
+        {
+          "step_index": 1,
+          "action": "discover",
+          "phase": "DISCOVERED",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED",
+          "dispatch_count": 0,
+          "requested_capability": null,
+          "last_decision": "DISCOVERED",
+          "last_reason_code": null,
+          "last_dispatched": false
+        },
+        {
+          "step_index": 2,
+          "action": "negotiate",
+          "phase": "NEGOTIATED",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "active_gate": "OPEN",
+          "dispatch_count": 0,
+          "requested_capability": null,
+          "last_decision": "NEGOTIATED",
+          "last_reason_code": null,
+          "last_dispatched": false
+        },
+        {
+          "step_index": 3,
+          "action": "invoke:tools",
+          "phase": "NEGOTIATED",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "active_gate": "OPEN",
+          "dispatch_count": 1,
+          "requested_capability": "tools",
+          "last_decision": "ALLOW",
+          "last_reason_code": "CAPABILITY_NEGOTIATED",
+          "last_dispatched": true
+        },
+        {
+          "step_index": 4,
+          "action": "invoke:resources",
+          "phase": "NEGOTIATED",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "active_gate": "OPEN",
+          "dispatch_count": 1,
+          "requested_capability": "resources",
+          "last_decision": "REJECT",
+          "last_reason_code": "CAPABILITY_NOT_NEGOTIATED",
+          "last_dispatched": false
+        },
+        {
+          "step_index": 5,
+          "action": "invoke:prompts",
+          "phase": "NEGOTIATED",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "active_gate": "OPEN",
+          "dispatch_count": 1,
+          "requested_capability": "prompts",
+          "last_decision": "REJECT",
+          "last_reason_code": "CAPABILITY_NOT_NEGOTIATED",
+          "last_dispatched": false
+        }
+      ],
+      "final_output": {
+        "final_phase": "NEGOTIATED",
+        "negotiated_capabilities": [
+          "tools"
+        ],
+        "dispatched_log": [
+          "tools"
+        ],
+        "dispatched_capabilities_count": 1,
+        "allowed_invocations": 1,
+        "rejected_before_dispatch": 2,
+        "invocations": [
+          {
+            "requested_capability": "tools",
+            "decision": "ALLOW",
+            "dispatched": true,
+            "reason_code": "CAPABILITY_NEGOTIATED",
+            "allowed_set_at_step": [
+              "tools"
+            ],
+            "detail": "Dispatched 'tools': capability is in negotiated set ['tools']."
+          },
+          {
+            "requested_capability": "resources",
+            "decision": "REJECT",
+            "dispatched": false,
+            "reason_code": "CAPABILITY_NOT_NEGOTIATED",
+            "allowed_set_at_step": [
+              "tools"
+            ],
+            "detail": "Rejected before dispatch: capability 'resources' is not in negotiated set ['tools']."
+          },
+          {
+            "requested_capability": "prompts",
+            "decision": "REJECT",
+            "dispatched": false,
+            "reason_code": "CAPABILITY_NOT_NEGOTIATED",
+            "allowed_set_at_step": [
+              "tools"
+            ],
+            "detail": "Rejected before dispatch: capability 'prompts' is not in negotiated set ['tools']."
+          }
+        ]
+      },
+      "invariants_passed": true,
+      "invariant_violations": []
+    },
+    {
+      "scenario_id": "boundary-disjoint-sets",
+      "category": "boundary",
+      "inputs": {
+        "client_capabilities": [
+          "resources"
+        ],
+        "server_capabilities": [
+          "prompts"
+        ],
+        "skip_negotiate": false,
+        "invocations": [
+          "resources"
+        ]
+      },
+      "state_trace": [
+        {
+          "step_index": 0,
+          "action": "init",
+          "phase": "INIT",
+          "client_capabilities": [],
+          "server_capabilities": [],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED",
+          "dispatch_count": 0,
+          "requested_capability": null,
+          "last_decision": null,
+          "last_reason_code": null,
+          "last_dispatched": false
+        },
+        {
+          "step_index": 1,
+          "action": "discover",
+          "phase": "DISCOVERED",
+          "client_capabilities": [
+            "resources"
+          ],
+          "server_capabilities": [
+            "prompts"
+          ],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED",
+          "dispatch_count": 0,
+          "requested_capability": null,
+          "last_decision": "DISCOVERED",
+          "last_reason_code": null,
+          "last_dispatched": false
+        },
+        {
+          "step_index": 2,
+          "action": "negotiate",
+          "phase": "NEGOTIATED",
+          "client_capabilities": [
+            "resources"
+          ],
+          "server_capabilities": [
+            "prompts"
+          ],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED_EMPTY_INTERSECTION",
+          "dispatch_count": 0,
+          "requested_capability": null,
+          "last_decision": "NEGOTIATED",
+          "last_reason_code": null,
+          "last_dispatched": false
+        },
+        {
+          "step_index": 3,
+          "action": "invoke:resources",
+          "phase": "NEGOTIATED",
+          "client_capabilities": [
+            "resources"
+          ],
+          "server_capabilities": [
+            "prompts"
+          ],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED_EMPTY_INTERSECTION",
+          "dispatch_count": 0,
+          "requested_capability": "resources",
+          "last_decision": "REJECT",
+          "last_reason_code": "CAPABILITY_NOT_NEGOTIATED",
+          "last_dispatched": false
+        }
+      ],
+      "final_output": {
+        "final_phase": "NEGOTIATED",
+        "negotiated_capabilities": [],
+        "dispatched_log": [],
+        "dispatched_capabilities_count": 0,
+        "allowed_invocations": 0,
+        "rejected_before_dispatch": 1,
+        "invocations": [
+          {
+            "requested_capability": "resources",
+            "decision": "REJECT",
+            "dispatched": false,
+            "reason_code": "CAPABILITY_NOT_NEGOTIATED",
+            "allowed_set_at_step": [],
+            "detail": "Rejected before dispatch: capability 'resources' is not in negotiated set []."
+          }
+        ]
+      },
+      "invariants_passed": true,
+      "invariant_violations": []
+    },
+    {
+      "scenario_id": "failure-invoke-before-negotiate",
+      "category": "failure",
+      "inputs": {
+        "client_capabilities": [
+          "resources",
+          "tools"
+        ],
+        "server_capabilities": [
+          "prompts",
+          "tools"
+        ],
+        "skip_negotiate": true,
+        "invocations": [
+          "tools"
+        ]
+      },
+      "state_trace": [
+        {
+          "step_index": 0,
+          "action": "init",
+          "phase": "INIT",
+          "client_capabilities": [],
+          "server_capabilities": [],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED",
+          "dispatch_count": 0,
+          "requested_capability": null,
+          "last_decision": null,
+          "last_reason_code": null,
+          "last_dispatched": false
+        },
+        {
+          "step_index": 1,
+          "action": "discover",
+          "phase": "DISCOVERED",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED",
+          "dispatch_count": 0,
+          "requested_capability": null,
+          "last_decision": "DISCOVERED",
+          "last_reason_code": null,
+          "last_dispatched": false
+        },
+        {
+          "step_index": 2,
+          "action": "invoke:tools",
+          "phase": "DISCOVERED",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [],
+          "active_gate": "CLOSED",
+          "dispatch_count": 0,
+          "requested_capability": "tools",
+          "last_decision": "REJECT",
+          "last_reason_code": "SESSION_NOT_NEGOTIATED",
+          "last_dispatched": false
+        }
+      ],
+      "final_output": {
+        "final_phase": "DISCOVERED",
+        "negotiated_capabilities": [],
+        "dispatched_log": [],
+        "dispatched_capabilities_count": 0,
+        "allowed_invocations": 0,
+        "rejected_before_dispatch": 1,
+        "invocations": [
+          {
+            "requested_capability": "tools",
+            "decision": "REJECT",
+            "dispatched": false,
+            "reason_code": "SESSION_NOT_NEGOTIATED",
+            "allowed_set_at_step": [],
+            "detail": "Rejected before dispatch: session phase is DISCOVERED, not NEGOTIATED."
+          }
+        ]
+      },
+      "invariants_passed": true,
+      "invariant_violations": []
+    }
+  ]
+}

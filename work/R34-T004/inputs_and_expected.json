@@ -1,0 +1,92 @@
+{
+  "lab": "R34-T004",
+  "mode": "local_simulation_capability_negotiation",
+  "expected_summary": {
+    "scenarios_total": 3,
+    "invariants_passed": 3,
+    "invariants_failed": 0,
+    "invocations_total": 5,
+    "invocations_allowed": 1,
+    "invocations_rejected_before_dispatch": 4
+  },
+  "scenarios": [
+    {
+      "scenario_id": "baseline-tools-and-rejected-resources",
+      "category": "normal_and_rejection",
+      "client_capabilities": [
+        "tools",
+        "resources"
+      ],
+      "server_capabilities": [
+        "tools",
+        "prompts"
+      ],
+      "skip_negotiate": false,
+      "invocations": [
+        "tools",
+        "resources",
+        "prompts"
+      ],
+      "expected": {
+        "negotiated_capabilities": [
+          "tools"
+        ],
+        "dispatched_log": [
+          "tools"
+        ],
+        "invocation_decisions": [
+          "ALLOW",
+          "REJECT",
+          "REJECT"
+        ],
+        "invariants_passed": true
+      }
+    },
+    {
+      "scenario_id": "boundary-disjoint-sets",
+      "category": "boundary",
+      "client_capabilities": [
+        "resources"
+      ],
+      "server_capabilities": [
+        "prompts"
+      ],
+      "skip_negotiate": false,
+      "invocations": [
+        "resources"
+      ],
+      "expected": {
+        "negotiated_capabilities": [],
+        "dispatched_log": [],
+        "invocation_decisions": [
+          "REJECT"
+        ],
+        "invariants_passed": true
+      }
+    },
+    {
+      "scenario_id": "failure-invoke-before-negotiate",
+      "category": "failure",
+      "client_capabilities": [
+        "tools",
+        "resources"
+      ],
+      "server_capabilities": [
+        "tools",
+        "prompts"
+      ],
+      "skip_negotiate": true,
+      "invocations": [
+        "tools"
+      ],
+      "expected": {
+        "negotiated_capabilities": [],
+        "dispatched_log": [],
+        "invocation_decisions": [
+          "REJECT"
+        ],
+        "invariants_passed": true
+      }
+    }
+  ]
+}
