@@ -1,0 +1,41 @@
+{
+  "lab": "R34-T005",
+  "mode": "local_simulation_offline_adapter_rubric",
+  "expected_summary": {
+    "total": 3,
+    "passed": 1,
+    "flagged_for_review": 1,
+    "failed": 1
+  },
+  "expected_statuses_by_id": {
+    "m7-dlp-complete": "PASS",
+    "m7-retention-unrelated-control": "FLAG_FOR_REVIEW",
+    "m7-insider-missing-asset": "FAIL"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "m7-dlp-complete",
+      "lesson_section": "7.1 Data Loss Prevention (DLP) & 7.2 DLP tooling",
+      "asset": "Confidential HR payroll CSV exports stored in cloud drive",
+      "threat": "Unauthorized external sharing or email exfiltration of confidential employee records",
+      "control": "Enforce DLP content inspection and outbound sharing block policy on confidential data in motion",
+      "residual_risk": "Password-protected archives or offline photos can bypass basic text inspection; human reviewer must verify compensating endpoint controls."
+    },
+    {
+      "scenario_id": "m7-retention-unrelated-control",
+      "lesson_section": "7.1 Data lifecycle management & 7.2 Data retention tooling",
+      "asset": "Archived customer tax records past their legal retention schedule",
+      "threat": "Stale personal data kept beyond retention period causing compliance violation at disposal",
+      "control": "Run weekly antivirus signature updates on lobby reception kiosk",
+      "residual_risk": "Over-retained records remain exposed because lobby antivirus updates do not enforce data retention or secure deletion."
+    },
+    {
+      "scenario_id": "m7-insider-missing-asset",
+      "lesson_section": "7.2 Insider risk management tooling & 7.1 Data security",
+      "asset": "",
+      "threat": "Departing insider bulk downloading restricted source records before offboarding",
+      "control": "Enable insider risk management behavioral alerts and least-privilege access audit trails",
+      "residual_risk": "Legitimate pre-exit file transfers can trigger false positives and require human analyst review."
+    }
+  ]
+}
