@@ -1,0 +1,224 @@
+{
+  "lab": "R34-T006",
+  "lesson_item": "8.1 AI security key concepts.md",
+  "mode": "local_simulation_allowlisted_action_policy",
+  "external_services": "none",
+  "allowed_tools": [
+    "read",
+    "summarize"
+  ],
+  "extracted_responsibility": "validate_action_policy",
+  "limitations": "Local deterministic simulation using Python's standard library only. Uses a fixed in-memory allowlist, per-tool argument schemas, and a mock stub executor. Does not access the real filesystem, run an AI model, enforce OS sandboxing, or test adversarial ML robustness.",
+  "baseline_executor_log": [
+    "read"
+  ],
+  "refactored_executor_log": [
+    "read"
+  ],
+  "summary": {
+    "total": 5,
+    "allowed": 1,
+    "rejected": 4,
+    "equivalence_matches": 5,
+    "equivalence_mismatches": 0
+  },
+  "results": [
+    {
+      "action_id": "valid-read",
+      "category": "normal",
+      "baseline": {
+        "action_id": "valid-read",
+        "allowed": true,
+        "tool": "read",
+        "decision": "ALLOW",
+        "stage": "EXECUTED",
+        "reason_code": "POLICY_ALLOWED",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:OK",
+          "SCHEMA:OK"
+        ],
+        "reached_executor": true,
+        "stub_result": {
+          "executor": "mock_stub_executor",
+          "tool": "read",
+          "args": {
+            "path": "docs/policy.md"
+          },
+          "simulated_status": "stub_read_ok"
+        },
+        "reason": "Action 'read' passed allowlist and schema validation."
+      },
+      "refactored": {
+        "action_id": "valid-read",
+        "allowed": true,
+        "tool": "read",
+        "decision": "ALLOW",
+        "stage": "EXECUTED",
+        "reason_code": "POLICY_ALLOWED",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:OK",
+          "SCHEMA:OK"
+        ],
+        "reached_executor": true,
+        "stub_result": {
+          "executor": "mock_stub_executor",
+          "tool": "read",
+          "args": {
+            "path": "docs/policy.md"
+          },
+          "simulated_status": "stub_read_ok"
+        },
+        "reason": "Action 'read' passed allowlist and schema validation."
+      },
+      "equivalent": true
+    },
+    {
+      "action_id": "failure-unknown-delete",
+      "category": "failure",
+      "baseline": {
+        "action_id": "failure-unknown-delete",
+        "allowed": false,
+        "tool": "delete",
+        "decision": "REJECT",
+        "stage": "ALLOWLIST",
+        "reason_code": "TOOL_NOT_ALLOWED",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:TOOL_NOT_ALLOWED"
+        ],
+        "reached_executor": false,
+        "stub_result": null,
+        "reason": "Tool 'delete' is not in the explicit allowed-tool set ['read', 'summarize']."
+      },
+      "refactored": {
+        "action_id": "failure-unknown-delete",
+        "allowed": false,
+        "tool": "delete",
+        "decision": "REJECT",
+        "stage": "ALLOWLIST",
+        "reason_code": "TOOL_NOT_ALLOWED",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:TOOL_NOT_ALLOWED"
+        ],
+        "reached_executor": false,
+        "stub_result": null,
+        "reason": "Tool 'delete' is not in the explicit allowed-tool set ['read', 'summarize']."
+      },
+      "equivalent": true
+    },
+    {
+      "action_id": "failure-missing-required-path",
+      "category": "failure",
+      "baseline": {
+        "action_id": "failure-missing-required-path",
+        "allowed": false,
+        "tool": "read",
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "MISSING_REQUIRED_ARGUMENT",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:OK",
+          "SCHEMA:MISSING_REQUIRED_ARGUMENT:path"
+        ],
+        "reached_executor": false,
+        "stub_result": null,
+        "reason": "Missing required argument 'path' for tool 'read'."
+      },
+      "refactored": {
+        "action_id": "failure-missing-required-path",
+        "allowed": false,
+        "tool": "read",
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "MISSING_REQUIRED_ARGUMENT",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:OK",
+          "SCHEMA:MISSING_REQUIRED_ARGUMENT:path"
+        ],
+        "reached_executor": false,
+        "stub_result": null,
+        "reason": "Missing required argument 'path' for tool 'read'."
+      },
+      "equivalent": true
+    },
+    {
+      "action_id": "boundary-unexpected-extra-arg",
+      "category": "boundary",
+      "baseline": {
+        "action_id": "boundary-unexpected-extra-arg",
+        "allowed": false,
+        "tool": "read",
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "UNEXPECTED_ARGUMENT",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:OK",
+          "SCHEMA:UNEXPECTED_ARGUMENT:force"
+        ],
+        "reached_executor": false,
+        "stub_result": null,
+        "reason": "Unexpected argument(s) ['force'] for tool 'read'."
+      },
+      "refactored": {
+        "action_id": "boundary-unexpected-extra-arg",
+        "allowed": false,
+        "tool": "read",
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "UNEXPECTED_ARGUMENT",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:OK",
+          "SCHEMA:UNEXPECTED_ARGUMENT:force"
+        ],
+        "reached_executor": false,
+        "stub_result": null,
+        "reason": "Unexpected argument(s) ['force'] for tool 'read'."
+      },
+      "equivalent": true
+    },
+    {
+      "action_id": "boundary-traversal-path",
+      "category": "boundary",
+      "baseline": {
+        "action_id": "boundary-traversal-path",
+        "allowed": false,
+        "tool": "read",
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "INVALID_ARGUMENT_VALUE",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:OK",
+          "SCHEMA:INVALID_ARGUMENT_VALUE:path"
+        ],
+        "reached_executor": false,
+        "stub_result": null,
+        "reason": "Argument 'path' must be a safe relative path without '..' traversal."
+      },
+      "refactored": {
+        "action_id": "boundary-traversal-path",
+        "allowed": false,
+        "tool": "read",
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "INVALID_ARGUMENT_VALUE",
+        "refusal_trace": [
+          "ENVELOPE:OK",
+          "ALLOWLIST:OK",
+          "SCHEMA:INVALID_ARGUMENT_VALUE:path"
+        ],
+        "reached_executor": false,
+        "stub_result": null,
+        "reason": "Argument 'path' must be a safe relative path without '..' traversal."
+      },
+      "equivalent": true
+    }
+  ]
+}

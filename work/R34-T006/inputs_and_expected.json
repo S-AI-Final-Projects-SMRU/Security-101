@@ -1,0 +1,82 @@
+{
+  "lab": "R34-T006",
+  "mode": "local_simulation_allowlisted_action_policy",
+  "expected_summary": {
+    "total": 5,
+    "allowed": 1,
+    "rejected": 4,
+    "equivalence_matches": 5,
+    "equivalence_mismatches": 0
+  },
+  "actions": [
+    {
+      "action_id": "valid-read",
+      "category": "normal",
+      "tool": "read",
+      "args": {
+        "path": "docs/policy.md"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "stage": "EXECUTED",
+        "reason_code": "POLICY_ALLOWED",
+        "reached_executor": true
+      }
+    },
+    {
+      "action_id": "failure-unknown-delete",
+      "category": "failure",
+      "tool": "delete",
+      "args": {
+        "path": "docs/policy.md"
+      },
+      "expected": {
+        "decision": "REJECT",
+        "stage": "ALLOWLIST",
+        "reason_code": "TOOL_NOT_ALLOWED",
+        "reached_executor": false
+      }
+    },
+    {
+      "action_id": "failure-missing-required-path",
+      "category": "failure",
+      "tool": "read",
+      "args": {},
+      "expected": {
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "MISSING_REQUIRED_ARGUMENT",
+        "reached_executor": false
+      }
+    },
+    {
+      "action_id": "boundary-unexpected-extra-arg",
+      "category": "boundary",
+      "tool": "read",
+      "args": {
+        "path": "docs/policy.md",
+        "force": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "UNEXPECTED_ARGUMENT",
+        "reached_executor": false
+      }
+    },
+    {
+      "action_id": "boundary-traversal-path",
+      "category": "boundary",
+      "tool": "read",
+      "args": {
+        "path": "../secrets.txt"
+      },
+      "expected": {
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "INVALID_ARGUMENT_VALUE",
+        "reached_executor": false
+      }
+    }
+  ]
+}
