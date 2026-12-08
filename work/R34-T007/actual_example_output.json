@@ -1,0 +1,81 @@
+{
+  "lab": "R34-T007",
+  "lesson_item": "1.2 Common cybersecurity threats.md",
+  "mode": "local_simulation_worked_example_rubric",
+  "external_services": "none",
+  "limitations": "Local deterministic simulation using Python's standard library only. Checks required fields and bounded Module 1.2 keyword-domain alignment. Human review remains required to judge explanation quality, threat likelihood, and residual-risk acceptability. No live threat feed, MITRE ATT&CK API, AI model, or hardware tool is used.",
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "flagged_for_review": 1,
+    "failed": 1
+  },
+  "results": [
+    {
+      "scenario_id": "t12-phishing-complete",
+      "lesson_section": "1.2 Phishing & Social Engineering",
+      "status": "PASS",
+      "missing_fields": [],
+      "matched_threat_domains": [
+        "phishing_social_engineering"
+      ],
+      "matched_control_domains": [
+        "phishing_social_engineering"
+      ],
+      "human_review_required": true,
+      "worked_steps": [
+        "1. required_fields: all present [asset, threat, control, residual_risk]",
+        "2. matched_threat_domains=['phishing_social_engineering']; matched_control_domains=['phishing_social_engineering']",
+        "3. alignment: matched ['phishing_social_engineering'] -> PASS",
+        "4. human_review_required=True (checker verifies structure only, not explanation quality)"
+      ],
+      "rubric_reason": "Structural rubric passed for aligned domain(s) (phishing_social_engineering); human review still required to judge explanation rationale and residual risk."
+    },
+    {
+      "scenario_id": "t12-sqli-unrelated-control",
+      "lesson_section": "1.2 SQL Injection",
+      "status": "FLAG_FOR_REVIEW",
+      "missing_fields": [],
+      "matched_threat_domains": [
+        "sql_injection"
+      ],
+      "matched_control_domains": [
+        "dos_ddos"
+      ],
+      "human_review_required": true,
+      "worked_steps": [
+        "1. required_fields: all present [asset, threat, control, residual_risk]",
+        "2. matched_threat_domains=['sql_injection']; matched_control_domains=['dos_ddos']",
+        "3. alignment: empty intersection (['sql_injection'] & ['dos_ddos']) -> FLAG_FOR_REVIEW",
+        "4. human_review_required=True"
+      ],
+      "rubric_reason": "Flagged for review: stated control (dos_ddos) is unrelated to named threat domain(s) (sql_injection)."
+    },
+    {
+      "scenario_id": "t12-ransomware-missing-asset",
+      "lesson_section": "1.2 Malware & Ransomware",
+      "status": "FAIL",
+      "missing_fields": [
+        "asset"
+      ],
+      "matched_threat_domains": [
+        "ransomware_malware"
+      ],
+      "matched_control_domains": [
+        "ransomware_malware"
+      ],
+      "human_review_required": true,
+      "worked_steps": [
+        "1. required_fields: missing [asset] -> FAIL",
+        "2. threat_domains=['ransomware_malware'], control_domains=['ransomware_malware'] (not sufficient without required fields)",
+        "3. human_review_required=True"
+      ],
+      "rubric_reason": "Structural check failed: missing required field(s) [asset]. Scenario evidence requires asset, threat, control, and residual_risk."
+    }
+  ],
+  "worked_regression": {
+    "checked": 3,
+    "mismatches": 0,
+    "details": []
+  }
+}
