@@ -1,0 +1,20 @@
+$ python3 -m unittest discover -s ./applied-labs/r34-t007 -p "test_*.py" -v
+test_cli_custom_passing_input_with_require_pass_exits_zero (test_example.TestCliFreshProcessChecks.test_cli_custom_passing_input_with_require_pass_exits_zero) ... ok
+test_cli_missing_input_file_exits_nonzero (test_example.TestCliFreshProcessChecks.test_cli_missing_input_file_exits_nonzero) ... ok
+test_cli_require_pass_exits_nonzero_on_mixed_fixture (test_example.TestCliFreshProcessChecks.test_cli_require_pass_exits_nonzero_on_mixed_fixture) ... ok
+test_cli_verify_worked_exact_example_succeeds_in_fresh_process (test_example.TestCliFreshProcessChecks.test_cli_verify_worked_exact_example_succeeds_in_fresh_process) ... ok
+test_deliberate_wrong_unittest_assertion_exits_nonzero (test_example.TestCliFreshProcessChecks.test_deliberate_wrong_unittest_assertion_exits_nonzero) ... ok
+test_boundary_unknown_threat_domain_is_flagged_for_review (test_example.TestWorkedExampleRegressionAndRubric.test_boundary_unknown_threat_domain_is_flagged_for_review) ... ok
+test_boundary_whitespace_asset_and_missing_residual_risk_fail (test_example.TestWorkedExampleRegressionAndRubric.test_boundary_whitespace_asset_and_missing_residual_risk_fail) ... ok
+test_complete_phishing_scenario_passes_and_requires_human_review (test_example.TestWorkedExampleRegressionAndRubric.test_complete_phishing_scenario_passes_and_requires_human_review) ... ok
+test_exact_worked_example_regression_matches_expected_outputs (test_example.TestWorkedExampleRegressionAndRubric.test_exact_worked_example_regression_matches_expected_outputs) ... ok
+test_missing_asset_fails (test_example.TestWorkedExampleRegressionAndRubric.test_missing_asset_fails) ... ok
+test_non_mapping_scenario_raises_type_error (test_example.TestWorkedExampleRegressionAndRubric.test_non_mapping_scenario_raises_type_error) ... ok
+test_regression_helper_flags_deliberate_wrong_expectation (test_example.TestWorkedExampleRegressionAndRubric.test_regression_helper_flags_deliberate_wrong_expectation) ... ok
+test_sqli_with_unrelated_ddos_control_is_flagged_for_review (test_example.TestWorkedExampleRegressionAndRubric.test_sqli_with_unrelated_ddos_control_is_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.142s
+
+OK
+EXIT_CODE=0
