@@ -1,0 +1,21 @@
+=== Check 1: CLI --require-all-allowed on mixed 5-action fixture ===
+$ python3 ./applied-labs/r34-t006/example.py --require-all-allowed
+EXIT_CODE=1
+
+=== Check 2: Deliberate wrong-result assertion in unittest ===
+$ python3 -c "import sys, unittest; sys.path.insert(0, './applied-labs/r34-t006'); import example; ..."
+F
+======================================================================
+FAIL: test_expect_delete_allowed (__main__.DeliberateWrongAssertion.test_expect_delete_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 5, in test_expect_delete_allowed
+    self.assertTrue(out.allowed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT_CODE=1
