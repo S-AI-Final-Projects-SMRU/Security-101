@@ -1,0 +1,71 @@
+{
+  "lab": "R34-T005",
+  "lesson_item": "7.3 End of module quiz.md",
+  "mode": "local_simulation_offline_adapter_rubric",
+  "external_services": "none",
+  "mock_adapter": {
+    "interface": "AlignmentAdapter(threat_text: str, control_text: str) -> AdapterAlignmentResult",
+    "default_implementation": "local_module7_alignment_adapter",
+    "is_mock": true,
+    "does_not_establish": [
+      "Live network transport, TLS, authentication handshakes, timeouts, or rate limits of a remote grading/LLM or Purview/DLP API.",
+      "Semantic comprehension of paraphrased, nuanced, or novel threat/control explanations outside the bounded local keyword table.",
+      "Real policy enforcement or detection effectiveness in live cloud drives, email gateways, endpoints, or data retention stores."
+    ]
+  },
+  "limitations": "Deterministic local simulation using Python's standard library only. Checks required fields and invokes a pluggable alignment callable (defaulting to a local keyword-domain adapter). Human review remains required to judge explanation quality and residual-risk acceptability.",
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "flagged_for_review": 1,
+    "failed": 1
+  },
+  "results": [
+    {
+      "scenario_id": "m7-dlp-complete",
+      "lesson_section": "7.1 Data Loss Prevention (DLP) & 7.2 DLP tooling",
+      "status": "PASS",
+      "missing_fields": [],
+      "matched_threat_domains": [
+        "data_loss_prevention"
+      ],
+      "matched_control_domains": [
+        "data_loss_prevention"
+      ],
+      "adapter_name": "local_module7_keyword_adapter",
+      "adapter_is_mock": true,
+      "human_review_required": true,
+      "rubric_reason": "Structural rubric passed for aligned domain(s) (data_loss_prevention); human review still required to judge explanation quality and residual risk."
+    },
+    {
+      "scenario_id": "m7-retention-unrelated-control",
+      "lesson_section": "7.1 Data lifecycle management & 7.2 Data retention tooling",
+      "status": "FLAG_FOR_REVIEW",
+      "missing_fields": [],
+      "matched_threat_domains": [
+        "data_lifecycle_retention"
+      ],
+      "matched_control_domains": [
+        "endpoint_antivirus"
+      ],
+      "adapter_name": "local_module7_keyword_adapter",
+      "adapter_is_mock": true,
+      "human_review_required": true,
+      "rubric_reason": "Flagged for review: stated control (endpoint_antivirus) is unrelated to named threat domain(s) (data_lifecycle_retention)."
+    },
+    {
+      "scenario_id": "m7-insider-missing-asset",
+      "lesson_section": "7.2 Insider risk management tooling & 7.1 Data security",
+      "status": "FAIL",
+      "missing_fields": [
+        "asset"
+      ],
+      "matched_threat_domains": [],
+      "matched_control_domains": [],
+      "adapter_name": "skipped_missing_required_fields",
+      "adapter_is_mock": true,
+      "human_review_required": true,
+      "rubric_reason": "Structural check failed: missing required field(s) [asset]. Adapter not relied upon for pass verdict until asset, threat, control, and residual_risk are present."
+    }
+  ]
+}

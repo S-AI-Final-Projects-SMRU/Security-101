@@ -1,0 +1,24 @@
+=== Check 1: CLI --require-pass on mixed 3-scenario fixture ===
+$ python3 ./applied-labs/r34-t005/example.py --require-pass
+EXIT_CODE=1
+
+=== Check 2: Deliberate wrong-result assertion in unittest ===
+$ python3 -c "import sys, unittest; sys.path.insert(0, './applied-labs/r34-t005'); import example; ..."
+F
+======================================================================
+FAIL: test_wrong_verdict (__main__.DeliberateWrongAssertion.test_wrong_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 5, in test_wrong_verdict
+    self.assertEqual(res.status, example.STATUS_PASS)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT_CODE=1
