@@ -1,0 +1,19 @@
+$ python3 -m unittest discover -s ./applied-labs/r34-t008 -p "test_*.py" -v
+test_cli_missing_input_file_exits_nonzero (test_example.TestCliFreshProcessChecks.test_cli_missing_input_file_exits_nonzero) ... ok
+test_cli_require_pass_exits_nonzero_on_mixed_fixture (test_example.TestCliFreshProcessChecks.test_cli_require_pass_exits_nonzero_on_mixed_fixture) ... ok
+test_cli_require_recovery_exits_nonzero_when_no_recovery_occurs (test_example.TestCliFreshProcessChecks.test_cli_require_recovery_exits_nonzero_when_no_recovery_occurs) ... ok
+test_cli_require_recovery_succeeds_in_fresh_process (test_example.TestCliFreshProcessChecks.test_cli_require_recovery_succeeds_in_fresh_process) ... ok
+test_deliberate_wrong_unittest_assertion_exits_nonzero (test_example.TestCliFreshProcessChecks.test_deliberate_wrong_unittest_assertion_exits_nonzero) ... ok
+test_boundary_unknown_threat_domain_is_flagged_for_review (test_example.TestModule4FailureAndRecoveryRubric.test_boundary_unknown_threat_domain_is_flagged_for_review) ... ok
+test_boundary_whitespace_asset_and_missing_residual_risk_fail (test_example.TestModule4FailureAndRecoveryRubric.test_boundary_whitespace_asset_and_missing_residual_risk_fail) ... ok
+test_complete_soc_siem_scenario_passes_and_requires_human_review (test_example.TestModule4FailureAndRecoveryRubric.test_complete_soc_siem_scenario_passes_and_requires_human_review) ... ok
+test_failure_then_recovery_sequence_succeeds_without_state_leak (test_example.TestModule4FailureAndRecoveryRubric.test_failure_then_recovery_sequence_succeeds_without_state_leak) ... ok
+test_missing_asset_explains_error_and_provides_recovery_hint (test_example.TestModule4FailureAndRecoveryRubric.test_missing_asset_explains_error_and_provides_recovery_hint) ... ok
+test_non_mapping_scenario_raises_type_error (test_example.TestModule4FailureAndRecoveryRubric.test_non_mapping_scenario_raises_type_error) ... ok
+test_unrelated_printer_control_on_xdr_threat_is_flagged_for_review (test_example.TestModule4FailureAndRecoveryRubric.test_unrelated_printer_control_on_xdr_threat_is_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.138s
+
+OK
+EXIT_CODE=0

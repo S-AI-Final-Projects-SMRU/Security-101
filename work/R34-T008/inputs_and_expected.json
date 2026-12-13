@@ -1,0 +1,42 @@
+{
+  "lab": "R34-T008",
+  "mode": "local_simulation_failure_recovery_rubric",
+  "expected_summary": {
+    "total": 3,
+    "passed": 1,
+    "flagged_for_review": 1,
+    "failed": 1,
+    "failure_then_recovery_verified": true
+  },
+  "expected_statuses_by_id": {
+    "m4-siem-missing-asset": "FAIL",
+    "m4-soc-recovery-complete": "PASS",
+    "m4-xdr-unrelated-control": "FLAG_FOR_REVIEW"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "m4-siem-missing-asset",
+      "lesson_section": "4.2 Centralized log collection & 4.3 SIEM",
+      "asset": "",
+      "threat": "Unmonitored authentication failures when centralized log forwarding drops silently",
+      "control": "Configure SIEM log-collection heartbeat alerts and TLS syslog forwarding",
+      "residual_risk": "Network partitions can delay log delivery until local spooling buffers catch up."
+    },
+    {
+      "scenario_id": "m4-soc-recovery-complete",
+      "lesson_section": "4.1 SOC & 4.2 Log normalization / 4.3 SIEM",
+      "asset": "Production identity-provider servers forwarding authentication logs to the SOC SIEM",
+      "threat": "Stealthy credential brute-force attempts spanning multiple unnormalized log sources",
+      "control": "Normalize authentication events in the SIEM and trigger real-time SOC correlation alerts",
+      "residual_risk": "Low-and-slow password spraying below alert thresholds still requires periodic threat hunting and human review."
+    },
+    {
+      "scenario_id": "m4-xdr-unrelated-control",
+      "lesson_section": "4.3 XDR & 4.1 Incident response",
+      "asset": "Corporate Windows and Linux endpoints enrolled in XDR monitoring",
+      "threat": "Multi-stage XDR endpoint lateral movement using stolen local credentials",
+      "control": "Schedule quarterly printer toner inventory audits in the reception office",
+      "residual_risk": "Endpoint lateral movement remains undetected because reception printer audits do not collect or correlate XDR telemetry."
+    }
+  ]
+}
