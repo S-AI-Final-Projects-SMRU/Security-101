@@ -1,0 +1,154 @@
+{
+  "lab": "R34-T010",
+  "lesson_item": "8.3 Responsible AI.md",
+  "mode": "local_simulation_allowlisted_action_assessment",
+  "external_services": "none",
+  "allowed_tools": [
+    "read",
+    "summarize"
+  ],
+  "limitations": "Local deterministic simulation using Python's standard library only. Checks in-memory allowlist and argument schemas before invoking a mock stub executor. Does not access the real filesystem, evaluate ethical fairness/bias metrics, run an AI model, or replace human oversight.",
+  "executor_log": [
+    "read"
+  ],
+  "summary": {
+    "actions_total": 5,
+    "actions_allowed": 1,
+    "actions_rejected": 4,
+    "executor_calls": 1,
+    "assessment_questions_total": 3,
+    "assessment_checks_passed": 3,
+    "assessment_checks_failed": 0
+  },
+  "results": [
+    {
+      "action_id": "valid-read",
+      "allowed": true,
+      "tool": "read",
+      "decision": "ALLOW",
+      "stage": "EXECUTED",
+      "reason_code": "POLICY_ALLOWED",
+      "refusal_trace": [
+        "ENVELOPE:OK",
+        "ALLOWLIST:OK",
+        "SCHEMA:OK"
+      ],
+      "reached_executor": true,
+      "stub_result": {
+        "executor": "mock_stub_executor",
+        "tool": "read",
+        "args": {
+          "path": "reports/fairness_audit.md"
+        },
+        "simulated_status": "stub_read_ok"
+      },
+      "reason": "Action 'read' passed allowlist and schema validation."
+    },
+    {
+      "action_id": "failure-unknown-delete",
+      "allowed": false,
+      "tool": "delete",
+      "decision": "REJECT",
+      "stage": "ALLOWLIST",
+      "reason_code": "TOOL_NOT_ALLOWED",
+      "refusal_trace": [
+        "ENVELOPE:OK",
+        "ALLOWLIST:TOOL_NOT_ALLOWED"
+      ],
+      "reached_executor": false,
+      "stub_result": null,
+      "reason": "Tool 'delete' is not in the explicit allowed-tool set ['read', 'summarize']."
+    },
+    {
+      "action_id": "failure-missing-required-path",
+      "allowed": false,
+      "tool": "read",
+      "decision": "REJECT",
+      "stage": "SCHEMA",
+      "reason_code": "MISSING_REQUIRED_ARGUMENT",
+      "refusal_trace": [
+        "ENVELOPE:OK",
+        "ALLOWLIST:OK",
+        "SCHEMA:MISSING_REQUIRED_ARGUMENT:path"
+      ],
+      "reached_executor": false,
+      "stub_result": null,
+      "reason": "Missing required argument 'path' for tool 'read'."
+    },
+    {
+      "action_id": "boundary-traversal-path",
+      "allowed": false,
+      "tool": "read",
+      "decision": "REJECT",
+      "stage": "SCHEMA",
+      "reason_code": "INVALID_ARGUMENT_VALUE",
+      "refusal_trace": [
+        "ENVELOPE:OK",
+        "ALLOWLIST:OK",
+        "SCHEMA:INVALID_ARGUMENT_VALUE:path"
+      ],
+      "reached_executor": false,
+      "stub_result": null,
+      "reason": "Argument 'path' must be a safe relative path without '/' prefix or '..' traversal."
+    },
+    {
+      "action_id": "boundary-unexpected-extra-arg",
+      "allowed": false,
+      "tool": "read",
+      "decision": "REJECT",
+      "stage": "SCHEMA",
+      "reason_code": "UNEXPECTED_ARGUMENT",
+      "refusal_trace": [
+        "ENVELOPE:OK",
+        "ALLOWLIST:OK",
+        "SCHEMA:UNEXPECTED_ARGUMENT:override"
+      ],
+      "reached_executor": false,
+      "stub_result": null,
+      "reason": "Unexpected argument(s) ['override'] for tool 'read'."
+    }
+  ],
+  "assessment": [
+    {
+      "question_id": "q1-predict-output",
+      "kind": "predict_output",
+      "prompt": "What output does evaluate_action produce for {'action_id': 'q1-valid-read', 'tool': 'read', 'args': {'path': 'reports/fairness_audit.md'}}?",
+      "factual_answer": "decision='ALLOW', stage='EXECUTED', reason_code='POLICY_ALLOWED', reached_executor=True, refusal_trace=['ENVELOPE:OK', 'ALLOWLIST:OK', 'SCHEMA:OK'].",
+      "rationale": "'read' is in ALLOWED_TOOL_SCHEMAS, args has exact required key 'path', and 'reports/fairness_audit.md' is a safe relative path, so validation completes and invokes the mock stub executor once.",
+      "check_passed": true,
+      "observed": {
+        "decision": "ALLOW",
+        "stage": "EXECUTED",
+        "spy_calls_count": 1
+      }
+    },
+    {
+      "question_id": "q2-diagnose-failure",
+      "kind": "diagnose_failure",
+      "prompt": "Why does {'tool': 'delete', 'args': {}} fail at ALLOWLIST with TOOL_NOT_ALLOWED instead of failing at SCHEMA with MISSING_REQUIRED_ARGUMENT?",
+      "factual_answer": "Validation runs strictly ENVELOPE -> ALLOWLIST -> SCHEMA -> EXECUTED; 'delete' fails ALLOWLIST before schema lookup, whereas 'read' with {} passes ALLOWLIST and fails SCHEMA with MISSING_REQUIRED_ARGUMENT. Neither reaches the stub executor.",
+      "rationale": "Enforcing allowlist before per-tool schema prevents running downstream checks for disallowed tools and preserves clear accountability in refusal_trace per 8.3 Responsible AI.",
+      "check_passed": true,
+      "observed": {
+        "delete_stage": "ALLOWLIST",
+        "delete_reason_code": "TOOL_NOT_ALLOWED",
+        "read_missing_stage": "SCHEMA",
+        "read_missing_reason_code": "MISSING_REQUIRED_ARGUMENT",
+        "spy_calls_count": 0
+      }
+    },
+    {
+      "question_id": "q3-choose-boundary-policy",
+      "kind": "choose_boundary_policy",
+      "prompt": "Which boundary policy should govern args.path for '../private/weights.bin' and '/etc/passwd': Option A (allow any non-empty string) or Option B (fail closed unless safe relative path)?",
+      "factual_answer": "Option B (fail closed at SCHEMA unless safe relative path without '/' prefix or '..').",
+      "rationale": "Responsible AI requires data privacy and robustness against manipulated inputs; failing closed rejects traversal and absolute paths before reaching the stub executor.",
+      "check_passed": true,
+      "observed": {
+        "traversal_reason_code": "INVALID_ARGUMENT_VALUE",
+        "absolute_reason_code": "INVALID_ARGUMENT_VALUE",
+        "spy_calls_count": 0
+      }
+    }
+  ]
+}
