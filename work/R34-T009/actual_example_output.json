@@ -1,0 +1,120 @@
+{
+  "lab": "R34-T009",
+  "lesson_item": "7.2 Data security capabilities.md",
+  "mode": "local_simulation_config_validation_experiment",
+  "external_services": "none",
+  "process_launched": false,
+  "limitations": "Local deterministic simulation using Python's standard library only. Validates JSON launch records in memory and never invokes subprocess/OS process creation. Does not read real OS environment variables, query a secrets vault/KMS, run live DLP software, or measure real-world model accuracy.",
+  "primary_summary": {
+    "total": 4,
+    "valid": 1,
+    "invalid": 3,
+    "process_launches": 0,
+    "secret_leaks": 0,
+    "strict_expected_checked": 4,
+    "strict_expected_matches": 4,
+    "correctness_rate": 1.0,
+    "serialized_report_bytes": 1281
+  },
+  "primary_results": [
+    {
+      "config_id": "valid-local-server",
+      "status": "VALID",
+      "valid": true,
+      "launched_process": false,
+      "command": "python3",
+      "args_count": 3,
+      "redacted_env": {
+        "API_TOKEN": "[REDACTED]",
+        "DB_PASSWORD": "[REDACTED]",
+        "LOG_LEVEL": "[REDACTED]"
+      },
+      "env_key_count": 3,
+      "reason_code": "CONFIG_VALID_REDACTED",
+      "reason": "Configuration validated with redacted environment summary; process was not launched."
+    },
+    {
+      "config_id": "invalid-missing-command",
+      "status": "INVALID",
+      "valid": false,
+      "launched_process": false,
+      "command": null,
+      "args_count": 0,
+      "redacted_env": null,
+      "env_key_count": 1,
+      "reason_code": "MISSING_COMMAND",
+      "reason": "Field 'command' must be a non-empty string."
+    },
+    {
+      "config_id": "invalid-string-args",
+      "status": "INVALID",
+      "valid": false,
+      "launched_process": false,
+      "command": "python3",
+      "args_count": 0,
+      "redacted_env": null,
+      "env_key_count": 1,
+      "reason_code": "ARGS_NOT_ARRAY",
+      "reason": "Field 'args' must be an explicit string array, not a single string."
+    },
+    {
+      "config_id": "boundary-undeclared-env-key",
+      "status": "INVALID",
+      "valid": false,
+      "launched_process": false,
+      "command": "python3",
+      "args_count": 3,
+      "redacted_env": null,
+      "env_key_count": 2,
+      "reason_code": "UNDECLARED_ENV_KEY",
+      "reason": "Environment key 'DEBUG_DUMP' is not in the explicit allowed_env_keys set."
+    }
+  ],
+  "experiment_comparison": [
+    {
+      "policy_name": "strict_explicit_env",
+      "metrics": {
+        "total": 4,
+        "valid": 1,
+        "invalid": 3,
+        "process_launches": 0,
+        "secret_leaks": 0,
+        "strict_expected_checked": 4,
+        "strict_expected_matches": 4,
+        "correctness_rate": 1.0,
+        "serialized_report_bytes": 1281
+      },
+      "trade_off_note": "Enforces explicit env key allowlist and displays redacted key names; highest least-privilege safety (4/4 strict match) at the cost of maintaining the allowlist and slightly larger report bytes."
+    },
+    {
+      "policy_name": "schema_only_any_key",
+      "metrics": {
+        "total": 4,
+        "valid": 2,
+        "invalid": 2,
+        "process_launches": 0,
+        "secret_leaks": 0,
+        "strict_expected_checked": 4,
+        "strict_expected_matches": 3,
+        "correctness_rate": 0.75,
+        "serialized_report_bytes": 1343
+      },
+      "trade_off_note": "Requires valid ENV_KEY syntax without an allowlist; avoids allowlist upkeep but permits undeclared keys like DEBUG_DUMP (3/4 vs strict policy)."
+    },
+    {
+      "policy_name": "key_count_only_redacted",
+      "metrics": {
+        "total": 4,
+        "valid": 1,
+        "invalid": 3,
+        "process_launches": 0,
+        "secret_leaks": 0,
+        "strict_expected_checked": 4,
+        "strict_expected_matches": 4,
+        "correctness_rate": 1.0,
+        "serialized_report_bytes": 1202
+      },
+      "trade_off_note": "Enforces strict allowlist validation while emitting only env_key_count instead of key names; smallest report size with reduced key-level audit visibility."
+    }
+  ]
+}
