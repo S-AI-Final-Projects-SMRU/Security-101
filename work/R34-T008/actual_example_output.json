@@ -1,0 +1,72 @@
+{
+  "lab": "R34-T008",
+  "lesson_item": "4.4 End of module quiz.md",
+  "mode": "local_simulation_failure_recovery_rubric",
+  "external_services": "none",
+  "limitations": "Local deterministic simulation using Python's standard library only. Checks required fields and bounded Module 4 keyword-domain alignment. Human review remains required to judge explanation quality, SOC alert thresholds, and residual-risk acceptability. No live SIEM, XDR, SOAR, AI model, or hardware device is used.",
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "flagged_for_review": 1,
+    "failed": 1,
+    "failure_then_recovery_verified": true
+  },
+  "results": [
+    {
+      "scenario_id": "m4-siem-missing-asset",
+      "lesson_section": "4.2 Centralized log collection & 4.3 SIEM",
+      "status": "FAIL",
+      "missing_fields": [
+        "asset"
+      ],
+      "matched_threat_domains": [
+        "siem_log_monitoring"
+      ],
+      "matched_control_domains": [
+        "siem_log_monitoring"
+      ],
+      "error_code": "MISSING_REQUIRED_DATA",
+      "error_explanation": "Documented missing-data error: required field(s) [asset] are empty or missing. Without identifying the asset, SecOps cannot scope log sources, containment targets, or residual exposure.",
+      "recovery_hint": "Provide non-empty string value(s) for [asset]; the checker isolates this failure so the next valid scenario evaluates cleanly.",
+      "recovered_after_failure": false,
+      "human_review_required": true,
+      "rubric_reason": "Structural check failed: missing required field(s) [asset]."
+    },
+    {
+      "scenario_id": "m4-soc-recovery-complete",
+      "lesson_section": "4.1 SOC & 4.2 Log normalization / 4.3 SIEM",
+      "status": "PASS",
+      "missing_fields": [],
+      "matched_threat_domains": [
+        "siem_log_monitoring"
+      ],
+      "matched_control_domains": [
+        "siem_log_monitoring"
+      ],
+      "error_code": null,
+      "error_explanation": null,
+      "recovery_hint": null,
+      "recovered_after_failure": true,
+      "human_review_required": true,
+      "rubric_reason": "Structural rubric passed for aligned domain(s) (siem_log_monitoring); human review still required to judge explanation rationale and residual risk."
+    },
+    {
+      "scenario_id": "m4-xdr-unrelated-control",
+      "lesson_section": "4.3 XDR & 4.1 Incident response",
+      "status": "FLAG_FOR_REVIEW",
+      "missing_fields": [],
+      "matched_threat_domains": [
+        "xdr_incident_response"
+      ],
+      "matched_control_domains": [
+        "facility_inventory"
+      ],
+      "error_code": "UNRELATED_CONTROL",
+      "error_explanation": "Stated control domain (facility_inventory) does not mitigate threat domain (xdr_incident_response).",
+      "recovery_hint": "Replace with an aligned SecOps control or route to human review.",
+      "recovered_after_failure": false,
+      "human_review_required": true,
+      "rubric_reason": "Flagged for review: stated control (facility_inventory) is unrelated to named threat domain(s) (xdr_incident_response)."
+    }
+  ]
+}
