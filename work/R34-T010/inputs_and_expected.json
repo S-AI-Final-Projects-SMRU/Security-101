@@ -1,0 +1,107 @@
+{
+  "lab": "R34-T010",
+  "mode": "local_simulation_allowlisted_action_assessment",
+  "expected_summary": {
+    "actions_total": 5,
+    "actions_allowed": 1,
+    "actions_rejected": 4,
+    "executor_calls": 1,
+    "assessment_questions_total": 3,
+    "assessment_checks_passed": 3,
+    "assessment_checks_failed": 0
+  },
+  "actions": [
+    {
+      "action_id": "valid-read",
+      "category": "normal",
+      "tool": "read",
+      "args": {
+        "path": "reports/fairness_audit.md"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "stage": "EXECUTED",
+        "reason_code": "POLICY_ALLOWED",
+        "reached_executor": true
+      }
+    },
+    {
+      "action_id": "failure-unknown-delete",
+      "category": "failure",
+      "tool": "delete",
+      "args": {
+        "path": "reports/fairness_audit.md"
+      },
+      "expected": {
+        "decision": "REJECT",
+        "stage": "ALLOWLIST",
+        "reason_code": "TOOL_NOT_ALLOWED",
+        "reached_executor": false
+      }
+    },
+    {
+      "action_id": "failure-missing-required-path",
+      "category": "failure",
+      "tool": "read",
+      "args": {},
+      "expected": {
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "MISSING_REQUIRED_ARGUMENT",
+        "reached_executor": false
+      }
+    },
+    {
+      "action_id": "boundary-traversal-path",
+      "category": "boundary",
+      "tool": "read",
+      "args": {
+        "path": "../private/weights.bin"
+      },
+      "expected": {
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "INVALID_ARGUMENT_VALUE",
+        "reached_executor": false
+      }
+    },
+    {
+      "action_id": "boundary-unexpected-extra-arg",
+      "category": "boundary",
+      "tool": "read",
+      "args": {
+        "path": "reports/fairness_audit.md",
+        "override": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "stage": "SCHEMA",
+        "reason_code": "UNEXPECTED_ARGUMENT",
+        "reached_executor": false
+      }
+    }
+  ],
+  "assessment_questions": [
+    {
+      "question_id": "q1-predict-output",
+      "kind": "predict_output",
+      "prompt": "What output does evaluate_action produce for {'action_id': 'q1-valid-read', 'tool': 'read', 'args': {'path': 'reports/fairness_audit.md'}}?",
+      "factual_answer": "decision='ALLOW', stage='EXECUTED', reason_code='POLICY_ALLOWED', reached_executor=True, refusal_trace=['ENVELOPE:OK', 'ALLOWLIST:OK', 'SCHEMA:OK'].",
+      "rationale": "'read' is in ALLOWED_TOOL_SCHEMAS, args has exact required key 'path', and 'reports/fairness_audit.md' is a safe relative path, so validation completes and invokes the mock stub executor once."
+    },
+    {
+      "question_id": "q2-diagnose-failure",
+      "kind": "diagnose_failure",
+      "prompt": "Why does {'tool': 'delete', 'args': {}} fail at ALLOWLIST with TOOL_NOT_ALLOWED instead of failing at SCHEMA with MISSING_REQUIRED_ARGUMENT?",
+      "factual_answer": "Validation runs strictly ENVELOPE -> ALLOWLIST -> SCHEMA -> EXECUTED; 'delete' fails ALLOWLIST before schema lookup, whereas 'read' with {} passes ALLOWLIST and fails SCHEMA with MISSING_REQUIRED_ARGUMENT. Neither reaches the stub executor.",
+      "rationale": "Enforcing allowlist before per-tool schema prevents running downstream checks for disallowed tools and preserves clear accountability in refusal_trace per 8.3 Responsible AI."
+    },
+    {
+      "question_id": "q3-choose-boundary-policy",
+      "kind": "choose_boundary_policy",
+      "prompt": "Which boundary policy should govern args.path for '../private/weights.bin' and '/etc/passwd': Option A (allow any non-empty string) or Option B (fail closed unless safe relative path)?",
+      "factual_answer": "Option B (fail closed at SCHEMA unless safe relative path without '/' prefix or '..').",
+      "rationale": "Responsible AI requires data privacy and robustness against manipulated inputs; failing closed rejects traversal and absolute paths before reaching the stub executor."
+    }
+  ]
+}
