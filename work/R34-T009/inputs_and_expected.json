@@ -1,0 +1,62 @@
+{
+  "lab": "R34-T009",
+  "mode": "local_simulation_config_validation_experiment",
+  "expected_strict_verdicts": {
+    "valid-local-server": "VALID",
+    "invalid-missing-command": "INVALID",
+    "invalid-string-args": "INVALID",
+    "boundary-undeclared-env-key": "INVALID"
+  },
+  "configs": [
+    {
+      "config_id": "valid-local-server",
+      "category": "normal",
+      "command": "python3",
+      "args": [
+        "-m",
+        "http.server",
+        "8080"
+      ],
+      "env": {
+        "API_TOKEN": "FAKE_TEST_TOKEN_DO_NOT_LEAK_991",
+        "DB_PASSWORD": "FAKE_DB_SECRET_VALUE_882",
+        "LOG_LEVEL": "info"
+      }
+    },
+    {
+      "config_id": "invalid-missing-command",
+      "category": "failure",
+      "command": "",
+      "args": [
+        "--port",
+        "8080"
+      ],
+      "env": {
+        "API_TOKEN": "FAKE_MISSING_CMD_TOKEN_773"
+      }
+    },
+    {
+      "config_id": "invalid-string-args",
+      "category": "failure",
+      "command": "python3",
+      "args": "--port 8080",
+      "env": {
+        "PORT": "8080"
+      }
+    },
+    {
+      "config_id": "boundary-undeclared-env-key",
+      "category": "boundary",
+      "command": "python3",
+      "args": [
+        "-m",
+        "http.server",
+        "9000"
+      ],
+      "env": {
+        "API_TOKEN": "FAKE_BOUNDARY_TOKEN_664",
+        "DEBUG_DUMP": "FAKE_UNDECLARED_SECRET_555"
+      }
+    }
+  ]
+}
